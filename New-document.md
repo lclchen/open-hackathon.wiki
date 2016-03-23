@@ -7,8 +7,8 @@
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
 keyword|string|query|No|keyword of user's name, nickname or emails
-page|int|query|No|the number of page
-per_page|int|query|No|number of items shows in each page
+page|int|query|No|the number of pages
+per_page|int|query|No|number of items shown in each page
 
 ##### Response
 Parameter|Type|Description
