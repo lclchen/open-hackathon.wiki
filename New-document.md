@@ -32,7 +32,7 @@ items|list|list of matched users
 		"role": 1,
 		"update_time": 1457944487732
 		}
-	]	
+	],	
 "page": 1,
 "per_page": 20,
 "total": 1
@@ -215,3 +215,110 @@ id|string|query|Yes|object_id of user_hackathon
 }
 ```
 
+### Get detail of a hackathon
+
+``` GET /api/admin/hackathon```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+hackathon_name|string|header|Yes|hackathon_name
+
+##### Response Sample
+```json
+{
+    "awards": [], 
+    "azure_keys": [], 
+    "banners": [], 
+    "config": {}, 
+    "create_time": 1458095525141, 
+    "creator": "56e677a8b5f5e70ad5aabdf1", 
+    "description": "<p>xiangqing</p>", 
+    "display_name": "test1", 
+    "event_end_time": 1480291200000, 
+    "event_start_time": 1456790400000, 
+    "id": "56e8c5eef9a2f30d9117e0fa", 
+    "judge_end_time": 1482969600000, 
+    "judge_start_time": 1456790400000, 
+    "name": "test1", 
+    "organizers": [], 
+    "partners": [], 
+    "registration_end_time": 1480291200000, 
+    "registration_start_time": 1456790400000, 
+    "ribbon": "guanggao", 
+    "short_description": "jianjie", 
+    "stat": {
+        "register": 5
+    }, 
+    "status": 1, 
+    "tags": [], 
+    "templates": [], 
+    "type": 1, 
+    "update_time": 1458717371334, 
+    "user": {
+        "create_time": 1457944487732, 
+        "emails": [], 
+        "id": "56e677a8b5f5e70ad5aabdf1", 
+        "is_admin": true, 
+        "is_super": true, 
+        "login_times": 14, 
+        "name": "admin", 
+        "nickname": "admin", 
+        "online": false, 
+        "update_time": 1457944487732
+    }
+}
+```
+
+### Create an organizer to a hackathon
+``` POST /api/admin/hackathon/organizer```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+name|string|body|Yes|name of organizer
+description|string|body|Yes|description
+homepage|string|body|Yes|homepage
+logo|string|body|Yes|logo
+organization_type|int|body|Yes|`1`organization, `2`partner
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
+### Update an organizer of a hackathon
+``` PUT /api/admin/hackathon/organizer```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|body|Yes|uuid of organization (see class Organization in hmongo)
+name|string|body|No|name of organizer
+description|string|body|No|description
+homepage|string|body|No|homepage
+logo|string|body|No|logo
+organization_type|int|body|No|`1`organization, `2`partner
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
+### Delete an organizer of a hackathon
+``` DELETE /api/admin/hackathon/organizer```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|query|Yes|uuid of organization (see class Organization in hmongo)
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
