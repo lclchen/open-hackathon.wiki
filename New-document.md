@@ -2,7 +2,7 @@
 
 ### Query all users
 
-``` GET /api/admin/user/list?keyword=<string:keyword>&page=<int:page>     &per_page=<int:per_page>```
+``` GET /api/admin/user/list?keyword=<string:keyword>&page=<int:page>&per_page=<int:per_page>```
 ##### Request
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
