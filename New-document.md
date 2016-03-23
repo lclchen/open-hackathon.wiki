@@ -6,7 +6,7 @@
 ##### Request
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
-keyword|string|query|Yes|id of the template
+keyword|string|query|No|keyword of user's name, nickname or emails
 page|int|query|No|the number of page
 per_page|int|query|No|number of items shows in each page
 
