@@ -21,15 +21,15 @@ items|list|list of matched users
 "items": [
 		{
 		"create_time": 1457944487732
-		"emails": [0]
-		"id": "56e677a8b5f5e70ad5aabdf1"
-		"is_super": true
-		"login_times": 14
-		"name": "admin"
-		"nickname": "admin"
-		"online": false
-		"remark": null
-		"role": 1
+		"emails": [],
+		"id": "56e677a8b5f5e70ad5aabdf1",
+		"is_super": true,
+		"login_times": 14,
+		"name": "admin",
+		"nickname": "admin",
+		"online": false,
+		"remark": null,
+		"role": 1,
 		"update_time": 1457944487732
 		}
 	]	
@@ -86,7 +86,7 @@ hackathon_name|string|header|Yes|hackathon_name
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
 id|string|body|Yes|object_id of the user
-role|string|body|Yes|`1`admin, `2`judge
+role|int|body|Yes|`1`admin, `2`judge
 remark|string|body|Yes|remark
 
 ##### Response Sample
@@ -104,7 +104,7 @@ remark|string|body|Yes|remark
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
 id|string|body|Yes|object_id of user_hackathon
-role|string|body|No|`1`admin, `2`judge
+role|int|body|No|`1`admin, `2`judge
 remark|string|body|No|remark
 
 ##### Response Sample
@@ -130,3 +130,88 @@ id|string|query|Yes|object_id of user_hackathon
     "message": ""
 }
 ```
+
+
+### List all registered users of a hackathon
+
+``` GET /api/admin/registration/list```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+hackathon_name|string|header|Yes|hackathon_name
+
+##### Response Sample
+```json
+[
+    {
+        "assets": [], 
+        "create_time": 1458721344627, 
+        "deleted": false, 
+        "hackathon": "56e8c5eef9a2f30d9117e0fa", 
+        "id": "56f25d70f9a2f3490b78eceb", 
+        "like": true, 
+        "remark": "test", 
+        "role": 3, 
+        "status": 3, 
+        "update_time": 1458721344627, 
+        "user": {
+            "avatar_url": "http://q.qlogo.cn/...", 
+            "create_time": 1458525394935, 
+            "emails": [], 
+            "id": "56ef556ef9a2f32cb2224f9d", 
+            "is_super": false, 
+            "login_times": 1, 
+            "name": "\uffe1\u98db\u8e8d\u3005", 
+            "nickname": "\uffe1\u98db\u8e8d\u3005", 
+            "online": true, 
+            "openid": "2AB1FFEBCB0E5C415AF4D15A199BD9E6", 
+            "provider": "qq", 
+            "update_time": 1458525394935
+        }
+    }
+]
+```
+
+### Update a registered user of a hackathon
+
+``` PUT /api/admin/registration```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|body|Yes|object_id of user_hackathon
+status|int|body|Yes|`0`unaudit, `1`audit_pass, `2`audit_refuse, `3`auto_pass (see HACK_USER_STATUS)
+
+##### Response Sample
+```json
+{
+    "assets": [], 
+    "create_time": 1458721344627, 
+    "deleted": false, 
+    "hackathon": "56e8c5eef9a2f30d9117e0fa", 
+    "id": "56f25d70f9a2f3490b78eceb", 
+    "like": true, 
+    "remark": "test", 
+    "role": 3, 
+    "status": 2, 
+    "update_time": 1458724910507, 
+    "user": "56ef556ef9a2f32cb2224f9d"
+}
+```
+
+### Delete an registered user from a hackathon
+
+``` DELETE /api/admin/registration```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|query|Yes|object_id of user_hackathon
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
