@@ -322,3 +322,148 @@ id|string|query|Yes|uuid of organization (see class Organization in hmongo)
     "message": ""
 }
 ```
+
+### Get awards' setting list of a hackathon
+
+``` GET /api/admin/hackathon/award/list```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+hackathon_name|string|header|Yes|hackathon_name
+
+##### Response Sample
+```json
+[
+    {
+        "award_url": "http://test.award", 
+        "description": "award1", 
+        "id": "496f1cd8-2330-4edd-81cb-94cfa70b764b", 
+        "level": 10, 
+        "name": "testaward1", 
+        "quota": 1
+    }, 
+    {
+        "award_url": "http://test.award", 
+        "description": "award1", 
+        "id": "9a2ca217-e777-49a8-afd8-a3eaa50ac0a4", 
+        "level": 7, 
+        "name": "testaward1", 
+        "quota": 7
+    }, 
+    {
+        "award_url": "http://test.award", 
+        "description": "award1", 
+        "id": "1f517a2d-39b6-40d0-a189-11106cc1ee39", 
+        "level": 1, 
+        "name": "testaward1", 
+        "quota": 1
+    }
+]
+```
+
+### Create an award to a hackathon
+``` POST /api/admin/hackathon/award```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+name|string|body|Yes|name of award
+description|string|body|Yes|description
+level|int|body|Yes|`1` to `10`
+quota|int|body|Yes|quota
+award_url|string|body|Yes|award_url
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
+### Update an award of a hackathon
+``` PUT /api/admin/hackathon/award```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|body|Yes|uuid of award
+name|string|body|No|name of organizer
+description|string|body|No|description
+level|int|body|No|`1` to `10`
+quota|int|body|No|quota
+award_url|string|body|No|award_url
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
+### Delete an award of a hackathon
+``` DELETE /api/admin/hackathon/award```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|query|Yes|uuid of award
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
+### Get teams list of a hackathon
+
+``` GET /api/admin/team/list```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+hackathon_name|string|header|Yes|hackathon_name
+
+##### Response Sample
+```json
+[
+    {
+        "assets": {}, 
+        "awards": [], 
+        "create_time": 1458870016024, 
+        "hackathon": "56e8c5eef9a2f30d9117e0fa", 
+        "id": "56f49a68f9a2f34bc620283b", 
+        "is_admin": true, 
+        "is_frozen": true, 
+        "is_leader": false, 
+        "is_member": false, 
+        "leader": {
+            "avatar_url": "http://q.qlogo.cn...", 
+            "create_time": 1458525394935, 
+            "emails": [], 
+            "id": "56ef556ef9a2f32cb2224f9d", 
+            "is_super": false, 
+            "login_times": 1, 
+            "name": "\uffe1\u98db\u8e8d\u3005", 
+            "nickname": "\uffe1\u98db\u8e8d\u3005", 
+            "online": true, 
+            "openid": "2AB1FFEBCB0E5C415AF4D15A199BD9E6", 
+            "provider": "qq", 
+            "update_time": 1458525394935
+        }, 
+        "logo": "http://q.qlogo.cn/qqapp/...", 
+        "member_count": 1, 
+        "members": [
+            {
+                "join_time": 1458870888852, 
+                "status": 1, 
+                "user": "56ef556ef9a2f32cb2224f9d"
+            }
+        ], 
+        "name": "\uffe1\u98db\u8e8d\u3005", 
+        "scores": [], 
+        "templates": [], 
+        "update_time": 1458870016024, 
+        "works": []
+    }
+]
+```
