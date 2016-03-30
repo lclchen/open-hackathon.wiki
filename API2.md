@@ -78,3 +78,29 @@ user_id|string|query|No|user_id to query his hackathon_like
     }
 ]
 ```
+
+### Current user like current hackathon
+
+``` POST /api/user/hackathon/like```
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+
+```
+
+### Current user unlike current hackathon
+
+``` DELETE /api/user/hackathon/like```
+
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+
+```
